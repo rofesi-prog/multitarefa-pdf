@@ -11,6 +11,7 @@ estão no `README.md`; aqui fica só o que é preciso para retomar o trabalho.
   ela o app avisa que falta o componente e boa parte dos testes falha.
 - `testes-de-interface`: os scripts de automação da interface e os arquivos de teste.
 - `memoria`: a conversa completa da sessão em que o projeto foi construído (`conversa.jsonl`).
+  Fica só no PC, fora do git (`.gitignore`), e não vai para o repositório público.
   A pasta de memória do assistente estava vazia: o que ele sabe do projeto está no `README.md`,
   neste arquivo e na conversa.
 
@@ -30,15 +31,18 @@ Ghostscript e do QPDF (`.tools\gs`, `.tools\qpdf`) e o PDFium (`.tools\pdfium`),
 
 ## Git
 
-O repositório existe (`git init` feito, ramo `main`), mas não tem nenhum commit e não tem autor
-configurado. Antes do primeiro commit, defina nome e e-mail: eles ficam gravados no commit e
-serão públicos quando o código for publicado.
+O primeiro commit foi feito em 20/12/2026 no ramo `main`, ainda sem repositório remoto. O nome e
+o e-mail do autor ficam gravados nos commits e serão públicos quando o código for publicado.
+O `.gitattributes` marca PDFs, imagens e arquivos do Office como binários; sem ele, o git
+trocaria as quebras de linha de alguns PDFs de teste e os corromperia.
 
 ## O que falta
 
 - Office em PDF está pronto (20/12/2026, num PC com Office 16). Os testes dele precisam do Office
   instalado; sem ele, terminam sem verificar nada.
-- Conferir o pacote MSIX com a lista reduzida de pacotes do Windows App SDK.
+- O pacote MSIX Release x64 (com a lista reduzida do Windows App SDK) foi conferido em
+  20/12/2026 com Office em PDF; ver "Pacote MSIX" no `README.md`. Falta testar instalando o
+  pacote assinado, como a Store fará.
 - Publicar o código-fonte e pôr o endereço em `EnderecoCodigoFonte`
   (`src\App\SobrePage.xaml.cs`): a AGPL exige esse link antes de o app ir para a Store.
 - Encadeamento automático (uma sequência salva aplicada a um lote).
@@ -54,6 +58,7 @@ Os scripts em `testes-de-interface` são PowerShell com UIAutomation. Os mais re
 - `uitest13.ps1`: dividir por intervalos, comprimir até um tamanho e PDF com senha.
 - `uitest14.ps1`: Office em PDF (um arquivo, lote com arquivo protegido e falso, encadeamento com
   Juntar e cancelar). Usa `dados\office` (gerados pelo próprio Office) e precisa do Office.
+  Com `-Aumid <família do pacote>!App` no lugar de `-Exe`, abre o app empacotado instalado.
 
 Os anteriores a `uitest11` procuram o botão "Escolher arquivo", que nas ferramentas com lote
 passou a se chamar "Escolher arquivos"; precisam desse ajuste para rodar de novo.

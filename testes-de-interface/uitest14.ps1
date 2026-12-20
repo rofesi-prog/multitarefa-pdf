@@ -1,4 +1,4 @@
-﻿param([string]$Exe, [string]$Dados)
+﻿param([string]$Exe, [string]$Dados, [string]$Aumid)
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 $ErrorActionPreference = 'Stop'
 $AE = [System.Windows.Automation.AutomationElement]
@@ -94,12 +94,20 @@ public static class Foto { [DllImport("user32.dll")] public static extern bool P
 "@
 function Fotografar([string]$arquivo) { $h=(Get-Process -Id $proc.Id).MainWindowHandle; $r=New-Object Foto+RECT; [Foto]::GetWindowRect($h,[ref]$r) | Out-Null; $b=New-Object Drawing.Bitmap ($r.R-$r.L),($r.B-$r.T); $g=[Drawing.Graphics]::FromImage($b); $dc=$g.GetHdc(); [Foto]::PrintWindow($h,$dc,2) | Out-Null; $g.ReleaseHdc($dc); $b.Save($arquivo); $g.Dispose(); $b.Dispose() }
 # Office em PDF. Uso: uitest14.ps1 -Exe <MultitarefaPdf.App.exe> -Dados <testes-de-interface\dados\office>
+#   ou, com o app empacotado instalado: uitest14.ps1 -Aumid <familia_do_pacote>!App -Dados <...>
 # Gera os resultados em ..\ver (crie a pasta vazia antes; o lote vai para ver\lote).
 $ver = (Resolve-Path "$Dados\..\ver").Path
 New-Item -ItemType Directory -Force "$ver\lote" | Out-Null
 function OfficeAbertos { @(Get-Process WINWORD, EXCEL, POWERPNT -ErrorAction SilentlyContinue | ForEach-Object { $_.Id }) }
 $officeAntes = OfficeAbertos
-$script:proc = Start-Process $Exe -PassThru
+if ($Aumid) {
+    # App empacotado: abre pelo identificador do pacote e acha o processo que ele iniciou.
+    $antes = @(Get-Process MultitarefaPdf.App -ErrorAction SilentlyContinue | ForEach-Object { $_.Id })
+    Start-Process "shell:AppsFolder\$Aumid"
+    $script:proc = Esperar { Get-Process MultitarefaPdf.App -ErrorAction SilentlyContinue | Where-Object { $antes -notcontains $_.Id } | Select-Object -First 1 } 30 'processo do app'
+    "  app empacotado: $($proc.Path)"
+}
+else { $script:proc = Start-Process $Exe -PassThru }
 try {
     Esperar { (Get-Process -Id $proc.Id).MainWindowHandle -ne 0 } 30 'janela do app' | Out-Null
     Start-Sleep -Seconds 3

@@ -143,8 +143,8 @@ Compilar o app: `dotnet build src\App -c Debug -p:Platform=x64`
   o QPDF não consegue usar a senha. Proteger, Comprimir e as conversões explicam isso e
   orientam a tirar a senha no programa que criou o arquivo; o app não contorna.
 - Tamanho: o app referencia só as partes do Windows App SDK que usa (sem IA, ML, Busca e
-  Widgets), o que tirou 59 MB da pasta compilada (de 286 para 227 MB em Debug x64). A compilação
-  Release x64 abre e funciona; falta conferir o pacote MSIX com essa lista de pacotes.
+  Widgets), o que tirou 59 MB da pasta compilada (de 286 para 227 MB em Debug x64). O pacote
+  MSIX Release x64 com essa lista tem 108 MB (274 MB instalado) e funciona; ver "Pacote MSIX".
 - PDFium está baixado em `.tools\pdfium` (fora do git) e ficou sem uso: as miniaturas usam o
   leitor do Windows e o PDF em imagem usa o Ghostscript. Pode ser apagado.
 - Encadeamento automático (uma sequência salva de etapas aplicada a um lote) não foi feito.
@@ -164,13 +164,27 @@ Compilar o app: `dotnet build src\App -c Debug -p:Platform=x64`
 - Achado: depois de `Quit()`, o Excel ficou aberto em segundo plano (`EXCEL.EXE /automation`,
   sem janela). A ferramenta Office em PDF trata isso: libera os objetos e, se o processo
   continuar vivo, encerra-o.
-- Falta confirmar: a certificação da Store.
+- Falta confirmar: a certificação da Store e a instalação do pacote assinado.
 - O Modo de Desenvolvedor do Windows foi ligado nas duas máquinas para os testes.
 - Na máquina anterior, `dotnet run` falhava porque a ferramenta `winapp` procura `dotnet` no
   PATH; o script abaixo funciona nas duas.
 
 Compilar: `dotnet build prototipos\ValidacaoMsix -c Debug -p:Platform=x64`
 Rodar empacotado: `prototipos\rodar-empacotado.ps1`
+
+### Pacote MSIX
+
+Conferido em 20/12/2026 com o pacote Release x64 do app, sem assinatura. O `.msix` foi extraído com
+`makeappx unpack` e registrado com `Add-AppxPackage -Register`, para rodar exatamente os arquivos do
+pacote com identidade de pacote. O `uitest14.ps1 -Aumid` passou todos os fluxos de Office em PDF:
+um arquivo, lote com arquivo protegido e falso, encadeamento com Juntar e cancelar. Os PDFs saíram
+com as páginas certas, nenhum programa do Office ficou aberto e não sobrou nada na pasta temporária,
+nem na área privada do pacote. O app não gravou nada na própria pasta de instalação, que na Store
+é somente leitura. Ghostscript e QPDF estão dentro do pacote, em `motores`.
+
+Gerar o pacote:
+`dotnet build src\App -c Release -p:Platform=x64 -p:GenerateAppxPackageOnBuild=true -p:AppxBundle=Never`
+(sai em `src\App\AppPackages`, que fica fora do git).
 
 ## Estrutura planejada
 

@@ -9,9 +9,9 @@ O app inclui ou usa os componentes abaixo, cada um com a sua própria licença.
 
 | Componente | Versão | Para que serve | Licença | Origem |
 |---|---|---|---|---|
-| Ghostscript | 10.08.1 | Comprimir PDF | AGPL-3.0 | Artifex Software, Inc. — https://ghostscript.com |
-| QPDF | 12.4.3 | Reparar PDF | Apache-2.0 | Jay Berkenbilt e colaboradores — https://qpdf.org |
-| PDFsharp | 6.5.1 | Juntar, dividir, extrair, excluir, reordenar e girar | AGPL-3.0-only (como declarado no pacote NuGet) | https://docs.pdfsharp.net |
+| Ghostscript | 10.08.1 | Comprimir PDF, PDF em imagem e PDF em texto | AGPL-3.0 | Artifex Software, Inc. — https://ghostscript.com |
+| QPDF | 12.4.3 | Reparar PDF, Proteger com senha e abrir PDFs com senha para as outras ferramentas | Apache-2.0 | Jay Berkenbilt e colaboradores — https://qpdf.org |
+| PDFsharp | 6.5.1 | Juntar, dividir, extrair, excluir, reordenar e girar páginas; numerar, marca d'água, cabeçalho e rodapé, carimbar, imagem em PDF e proteger | AGPL-3.0-only (como declarado no pacote NuGet) | https://docs.pdfsharp.net |
 | Windows App SDK / WinUI 3 | 2.7.2 | Interface do app | Termos de Licença de Software da Microsoft (arquivo `license.txt` do pacote) | https://github.com/microsoft/windowsappsdk |
 | Bibliotecas de runtime do Visual C++ | as que acompanham o QPDF | Necessárias para o QPDF rodar | Termos de redistribuição da Microsoft | Microsoft Corporation |
 

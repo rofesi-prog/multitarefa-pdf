@@ -22,9 +22,9 @@ public sealed partial class SobrePage : Page
 
     private static readonly Componente[] Componentes =
     [
-        new("Ghostscript 10.08.1", "Usado para comprimir PDF", "Licença: AGPL-3.0 · Artifex Software, Inc.", new Uri("https://ghostscript.com")),
-        new("QPDF 12.4.3", "Usado para reparar PDF", "Licença: Apache License 2.0 · Jay Berkenbilt e colaboradores", new Uri("https://qpdf.org")),
-        new("PDFsharp 6.5.1", "Usado para juntar, dividir, extrair, excluir, reordenar e girar", "Licença: AGPL-3.0", new Uri("https://docs.pdfsharp.net")),
+        new("Ghostscript 10.08.1", "Usado para comprimir PDF e converter PDF em imagem e em texto", "Licença: AGPL-3.0 · Artifex Software, Inc.", new Uri("https://ghostscript.com")),
+        new("QPDF 12.4.3", "Usado para reparar e proteger PDF e para abrir PDFs com senha", "Licença: Apache License 2.0 · Jay Berkenbilt e colaboradores", new Uri("https://qpdf.org")),
+        new("PDFsharp 6.5.1", "Usado para juntar, dividir, organizar e girar páginas, numerar, marca d'água, cabeçalho e rodapé, carimbo, imagem em PDF e proteger", "Licença: AGPL-3.0", new Uri("https://docs.pdfsharp.net")),
         new("Windows App SDK 2.7.2", "Interface do app", "Termos de Licença de Software da Microsoft", new Uri("https://github.com/microsoft/windowsappsdk")),
     ];
 
