@@ -43,9 +43,13 @@ trocaria as quebras de linha de alguns PDFs de teste e os corromperia.
 - O pacote MSIX Release x64 (com a lista reduzida do Windows App SDK) foi conferido em
   20/12/2026 com Office em PDF; ver "Pacote MSIX" no `README.md`. Falta testar instalando o
   pacote assinado, como a Store fará.
-- Publicação na Store: conta no Partner Center, reserva do nome, identidade do pacote no
-  `Package.appxmanifest`, pacotes `.msixupload`, Windows App Certification Kit e página do app
-  na loja. A política de privacidade está pronta (`PRIVACIDADE.md`).
+- Publicação na Store: a conta no Partner Center existe e o nome está reservado. Store ID
+  `9NCJZZB9MCSL` (página: https://apps.microsoft.com/detail/9NCJZZB9MCSL). A identidade do
+  `Package.appxmanifest` (Name, Publisher `CN=31E28ACF-73FE-4A9C-970D-AB135A857C6B`,
+  PublisherDisplayName) foi conferida com a do Partner Center em 20/12/2026, e a família do pacote
+  é `RodrigoFerreiraSilva.MultitarefaPDF_r1setxzbp1nc2`. Falta: pacotes `.msixupload`, Windows
+  App Certification Kit e página do app na loja. A política de privacidade está pronta
+  (`PRIVACIDADE.md`).
 - Encadeamento automático (uma sequência salva aplicada a um lote).
 - Testes pela interface que não foram feitos: arrastar e soltar, cancelar e as opções não
   padrão de várias telas.
@@ -64,7 +68,11 @@ Os scripts em `testes-de-interface` são PowerShell com UIAutomation. Os mais re
   `-Aumid` no lugar de `-Exe` para o app empacotado),
   usado na auditoria visual. Com `-Tema`, troca o tema em Configurações e volta ao do Windows no fim.
 
-Na compilação comum (sem pacote), só `Logo-256.png` e `AppIcon.ico` vão para a pasta do app; os
+Ícone: para trocar, substitua `arte\icone.png` e `arte\icone-simples.png` (1024x1024, fundo
+transparente) e rode `scripts\gerar-icones.ps1`. A arte atual foi feita pelo Rodrigo num app de
+imagem (20/12/2026); o fundo vinha com opacidade de 99% e pontos soltos, corrigidos antes de salvar.
+
+Na compilação comum (sem pacote), só `Logo-256.png`, `Logo-Barra.png` e `AppIcon.ico` vão para a pasta do app; os
 demais ícones só existem no pacote MSIX.
 
 Os anteriores a `uitest11` procuram o botão "Escolher arquivo", que nas ferramentas com lote

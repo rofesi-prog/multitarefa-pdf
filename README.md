@@ -33,8 +33,10 @@ uma ferramenta segue para outra) e miniaturas de página.
   Os botões da barra de título e os diálogos acompanham o tema. A tela inicial tem busca e um
   selo colorido por módulo (azul Organizar, verde Otimizar, laranja Converter, roxo Editar,
   vermelho Proteger); as telas de ferramenta repetem o selo com a descrição, e as opções ficam
-  num cartão. Ícone próprio do app gerado por `scripts\gerar-icones.ps1` (todos os tamanhos em
-  `src\App\Assets` e o `AppIcon.ico`). Fotos de todas as telas nos dois temas:
+  num cartão. Ícone do app: a arte fica em `arte\icone.png` (1024x1024, fundo transparente) e
+  `arte\icone-simples.png` (sem as linhas de texto, usada até 32 px e na barra de título);
+  `scripts\gerar-icones.ps1` gera a partir delas todos os tamanhos em `src\App\Assets` e o
+  `AppIcon.ico`. Para a página da loja, use `arte\icone.png`. Fotos de todas as telas nos dois temas:
   `testes-de-interface\visual.ps1 -Tema Claro|Escuro`.
 
 Os motores ficam em `.tools\motores` (fora do git) e são copiados para a pasta `motores`

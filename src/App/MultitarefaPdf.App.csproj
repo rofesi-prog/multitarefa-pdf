@@ -30,6 +30,7 @@
     <Content Include="Assets\StoreLogo.png" />
     <Content Include="Assets\Wide310x150Logo.scale-200.png" />
     <Content Include="Assets\Logo-256.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Logo-Barra.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
