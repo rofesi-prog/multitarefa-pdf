@@ -31,8 +31,8 @@ Ghostscript e do QPDF (`.tools\gs`, `.tools\qpdf`) e o PDFium (`.tools\pdfium`),
 
 ## Git
 
-O primeiro commit foi feito em 20/12/2026 no ramo `main`, ainda sem repositório remoto. O nome e
-o e-mail do autor ficam gravados nos commits e serão públicos quando o código for publicado.
+Repositório público: https://github.com/rofesi-prog/multitarefa-pdf (remoto `origin`, ramo
+`main`, desde 20/12/2026). O nome e o e-mail do autor gravados nos commits ficam públicos.
 O `.gitattributes` marca PDFs, imagens e arquivos do Office como binários; sem ele, o git
 trocaria as quebras de linha de alguns PDFs de teste e os corromperia.
 
@@ -43,8 +43,9 @@ trocaria as quebras de linha de alguns PDFs de teste e os corromperia.
 - O pacote MSIX Release x64 (com a lista reduzida do Windows App SDK) foi conferido em
   20/12/2026 com Office em PDF; ver "Pacote MSIX" no `README.md`. Falta testar instalando o
   pacote assinado, como a Store fará.
-- Publicar o código-fonte e pôr o endereço em `EnderecoCodigoFonte`
-  (`src\App\SobrePage.xaml.cs`): a AGPL exige esse link antes de o app ir para a Store.
+- Publicação na Store: conta no Partner Center, reserva do nome, identidade do pacote no
+  `Package.appxmanifest`, pacotes `.msixupload`, Windows App Certification Kit, política de
+  privacidade e página do app na loja.
 - Encadeamento automático (uma sequência salva aplicada a um lote).
 - Testes pela interface que não foram feitos: arrastar e soltar, cancelar e as opções não
   padrão de várias telas.

@@ -18,7 +18,7 @@ public sealed record Componente(string Nome, string Uso, string Licenca, Uri Sit
 public sealed partial class SobrePage : Page
 {
     /// <summary>Endereço público do código-fonte. Enquanto estiver vazio, a linha não aparece.</summary>
-    private const string EnderecoCodigoFonte = "";
+    private const string EnderecoCodigoFonte = "https://github.com/rofesi-prog/multitarefa-pdf";
 
     private static readonly Componente[] Componentes =
     [

@@ -137,8 +137,8 @@ Compilar o app: `dotnet build src\App -c Debug -p:Platform=x64`
 
 - `LICENSE` (AGPL-3.0), `AVISOS-DE-TERCEIROS.md` e `licencas\Apache-2.0.txt` (por causa do QPDF)
   estão no repositório, e a tela "Sobre" mostra a licença e os componentes de terceiros.
-  Falta publicar o código-fonte e pôr o endereço em `EnderecoCodigoFonte` (`src\App\SobrePage.xaml.cs`);
-  a AGPL exige esse link antes de o app ir para a Store.
+  O código-fonte está publicado em https://github.com/rofesi-prog/multitarefa-pdf (desde
+  20/12/2026), e a tela "Sobre" mostra esse endereço, como a AGPL exige.
 - PDF de proteção antiga (128 bits) cuja senha tem símbolo fora do alfabeto ocidental (€, –):
   o QPDF não consegue usar a senha. Proteger, Comprimir e as conversões explicam isso e
   orientam a tirar a senha no programa que criou o arquivo; o app não contorna.
