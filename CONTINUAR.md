@@ -60,6 +60,11 @@ Os scripts em `testes-de-interface` são PowerShell com UIAutomation. Os mais re
 - `uitest14.ps1`: Office em PDF (um arquivo, lote com arquivo protegido e falso, encadeamento com
   Juntar e cancelar). Usa `dados\office` (gerados pelo próprio Office) e precisa do Office.
   Com `-Aumid <família do pacote>!App` no lugar de `-Exe`, abre o app empacotado instalado.
+- `visual.ps1`: fotografa todas as telas (`-Saida <pasta> -Prefixo <nome> -Tema Claro|Escuro`),
+  usado na auditoria visual. Com `-Tema`, troca o tema em Configurações e volta ao do Windows no fim.
+
+Na compilação comum (sem pacote), só `Logo-256.png` e `AppIcon.ico` vão para a pasta do app; os
+demais ícones só existem no pacote MSIX.
 
 Os anteriores a `uitest11` procuram o botão "Escolher arquivo", que nas ferramentas com lote
 passou a se chamar "Escolher arquivos"; precisam desse ajuste para rodar de novo.

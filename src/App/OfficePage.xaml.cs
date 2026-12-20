@@ -54,6 +54,7 @@ public sealed partial class OfficePage : Page
     public OfficePage()
     {
         InitializeComponent();
+        Ferramenta.DaTela(typeof(OfficePage))?.PreencherCabecalho(Selo, IconeDoSelo, null);
         ListaArquivos.ItemsSource = _arquivos;
         _arquivos.CollectionChanged += (_, _) => AtualizarEstado();
         foreach (var programa in Enum.GetValues<ProgramaOffice>())

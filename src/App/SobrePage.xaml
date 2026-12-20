@@ -21,8 +21,16 @@
                     Text="Sobre o app" />
             </StackPanel>
 
-            <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Multitarefa PDF" />
-            <TextBlock x:Name="TextoVersao" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <StackPanel Margin="0,8,0,0" Orientation="Horizontal" Spacing="16">
+                <Image
+                    Width="64"
+                    Height="64"
+                    Source="ms-appx:///Assets/Logo-256.png" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Multitarefa PDF" />
+                    <TextBlock x:Name="TextoVersao" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </StackPanel>
             <TextBlock
                 Text="Ferramentas para trabalhar com PDF. Seus arquivos são processados neste computador e nunca são enviados para a internet."
                 TextWrapping="Wrap" />

@@ -17,17 +17,35 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="12">
+        <Grid Grid.Row="0" Margin="0,0,0,4" ColumnSpacing="14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
             <Button
                 x:Name="BotaoVoltar"
+                VerticalAlignment="Center"
                 AutomationProperties.Name="Voltar"
                 Click="AoVoltar"
                 Style="{StaticResource NavigationBackButtonNormalStyle}" />
-            <TextBlock
+            <Border
+                x:Name="Selo"
+                Grid.Column="1"
+                Width="44"
+                Height="44"
                 VerticalAlignment="Center"
-                Style="{StaticResource TitleTextBlockStyle}"
-                Text="Juntar PDF" />
-        </StackPanel>
+                CornerRadius="10">
+                <FontIcon x:Name="IconeDoSelo" FontSize="22" Foreground="White" />
+            </Border>
+            <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Juntar PDF" />
+                <TextBlock
+                    x:Name="DescricaoDaFerramenta"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+        </Grid>
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
             <Button x:Name="BotaoAdicionar" Click="AoAdicionar" Content="Adicionar arquivos" />
@@ -45,12 +63,22 @@
             CornerRadius="8"
             DragOver="AoArrastarSobre"
             Drop="AoSoltar">
-            <TextBlock
+            <StackPanel
                 x:Name="TextoVazio"
+                Margin="24"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
-                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                Text="Arraste os arquivos PDF para cá ou use “Adicionar arquivos”." />
+                Spacing="12">
+                <FontIcon
+                    FontSize="40"
+                    Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                    Glyph="&#xE896;" />
+                <TextBlock
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Text="Arraste os arquivos PDF para cá ou use “Adicionar arquivos”."
+                    TextAlignment="Center"
+                    TextWrapping="Wrap" />
+            </StackPanel>
             <ListView
                 x:Name="ListaArquivos"
                 AllowDrop="True"

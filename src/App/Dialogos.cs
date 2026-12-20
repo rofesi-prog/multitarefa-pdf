@@ -201,6 +201,7 @@ public static class Dialogos
         var dialogo = new ContentDialog
         {
             XamlRoot = raiz,
+            RequestedTheme = Aparencia.TemaAtual,
             Title = titulo,
             Content = new TextBlock { Text = mensagem, TextWrapping = TextWrapping.Wrap },
             PrimaryButtonText = botaoSim,
@@ -285,6 +286,7 @@ public static class Dialogos
         var dialogo = new ContentDialog
         {
             XamlRoot = raiz,
+            RequestedTheme = Aparencia.TemaAtual,
             Title = "Arquivo protegido por senha",
             Content = conteudo,
             PrimaryButtonText = "Abrir",

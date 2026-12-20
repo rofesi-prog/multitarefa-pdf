@@ -31,6 +31,51 @@ public sealed record Ferramenta(string Nome, string Descricao, string Icone, Typ
 
     public double Opacidade => Disponivel ? 1.0 : 0.55;
 
+    /// <summary>
+    /// Cor do selo do ícone, uma por módulo. Os tons são escuros o bastante para o ícone branco
+    /// aparecer bem, e a mesma cor serve no tema claro e no escuro.
+    /// </summary>
+    public Windows.UI.Color Cor =>
+        Organizar.Contains(this) ? Microsoft.UI.ColorHelper.FromArgb(255, 37, 99, 235)
+        : Otimizar.Contains(this) ? Microsoft.UI.ColorHelper.FromArgb(255, 5, 150, 105)
+        : Converter.Contains(this) ? Microsoft.UI.ColorHelper.FromArgb(255, 234, 88, 12)
+        : Editar.Contains(this) ? Microsoft.UI.ColorHelper.FromArgb(255, 124, 58, 237)
+        : Microsoft.UI.ColorHelper.FromArgb(255, 220, 38, 38);
+
+    public Microsoft.UI.Xaml.Media.SolidColorBrush Pincel => new(Cor);
+
+    /// <summary>Todas as ferramentas, na ordem da tela inicial.</summary>
+    public static IEnumerable<Ferramenta> Todas => Organizar.Concat(Otimizar).Concat(Converter).Concat(Editar).Concat(Proteger);
+
+    /// <summary>A ferramenta atendida por uma tela (e, na tela de um arquivo, pelo tipo).</summary>
+    public static Ferramenta? DaTela(Type pagina, object? parametro = null) =>
+        Todas.FirstOrDefault(f => f.Pagina == pagina && Equals(f.Parametro, parametro));
+
+    /// <summary>Preenche o cabeçalho de uma tela de ferramenta: selo colorido, ícone e descrição.</summary>
+    public void PreencherCabecalho(Microsoft.UI.Xaml.Controls.Border selo, Microsoft.UI.Xaml.Controls.FontIcon icone, Microsoft.UI.Xaml.Controls.TextBlock? descricao)
+    {
+        selo.Background = Pincel;
+        icone.Glyph = Icone;
+        if (descricao is not null)
+        {
+            descricao.Text = Descricao;
+        }
+    }
+
+    /// <summary>Verdadeiro se o nome ou a descrição contêm o texto procurado, sem ligar para acentos e maiúsculas.</summary>
+    public bool Corresponde(string busca)
+    {
+        var termos = SemAcento(busca).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var texto = SemAcento(Nome + " " + Descricao);
+        return termos.All(texto.Contains);
+    }
+
+    private static string SemAcento(string texto)
+    {
+        var decomposto = texto.ToLowerInvariant().Normalize(System.Text.NormalizationForm.FormD);
+        return new string(decomposto.Where(c => System.Globalization.CharUnicodeInfo.GetUnicodeCategory(c) != System.Globalization.UnicodeCategory.NonSpacingMark).ToArray());
+    }
+
     /// <summary>Ferramentas que aceitam vários arquivos de uma vez, com as mesmas opções para todos.</summary>
     public static bool AceitaVarios(TipoFerramenta tipo) => tipo is TipoFerramenta.Girar or TipoFerramenta.Comprimir or TipoFerramenta.Reparar
         or TipoFerramenta.ParaTexto or TipoFerramenta.Numerar or TipoFerramenta.MarcaDagua or TipoFerramenta.CabecalhoRodape
@@ -38,7 +83,7 @@ public sealed record Ferramenta(string Nome, string Descricao, string Icone, Typ
 
     /// <summary>Todas as ferramentas atendidas pela tela de um arquivo, na ordem da tela inicial.</summary>
     public static IEnumerable<(string Nome, TipoFerramenta Tipo)> DeUmArquivo() =>
-        Organizar.Concat(Otimizar).Concat(Converter).Concat(Editar).Concat(Proteger)
+        Todas
             .Where(f => f.Pagina == typeof(UmArquivoPage) && f.Parametro is TipoFerramenta)
             .Select(f => (f.Nome, (TipoFerramenta)f.Parametro!));
 
@@ -66,7 +111,7 @@ public sealed record Ferramenta(string Nome, string Descricao, string Icone, Typ
         new("PDF em imagem", "Grava cada página como PNG ou JPG.", "", typeof(UmArquivoPage), TipoFerramenta.ParaImagem),
         new("PDF em texto", "Extrai o texto para um arquivo .txt.", "", typeof(UmArquivoPage), TipoFerramenta.ParaTexto),
         new("Imagem em PDF", "Transforma fotos e digitalizações em um PDF.", "", typeof(ImagensPage)),
-        new("Office em PDF", "Converte documentos do Word, planilhas do Excel e apresentações do PowerPoint.", "\uE8A5", typeof(OfficePage)),
+        new("Office em PDF", "Converte arquivos do Word, do Excel e do PowerPoint.", "\uE8A5", typeof(OfficePage)),
     ];
 
     /// <summary>Ferramentas do módulo Editar.</summary>

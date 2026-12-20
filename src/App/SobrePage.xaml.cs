@@ -90,6 +90,7 @@ public sealed partial class SobrePage : Page
         var dialogo = new ContentDialog
         {
             XamlRoot = XamlRoot,
+            RequestedTheme = Aparencia.TemaAtual,
             Title = titulo,
             CloseButtonText = "Fechar",
             DefaultButton = ContentDialogButton.Close,

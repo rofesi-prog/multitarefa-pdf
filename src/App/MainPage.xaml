@@ -8,104 +8,157 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
+    <Page.Resources>
+        <!--  Cartão de ferramenta: selo colorido do módulo, nome e descrição.  -->
+        <DataTemplate x:Key="ModeloCartao" x:DataType="local:Ferramenta">
+            <Grid
+                Width="292"
+                Height="92"
+                Padding="16,14"
+                AutomationProperties.Name="{x:Bind Nome}"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                ColumnSpacing="14"
+                CornerRadius="8"
+                Opacity="{x:Bind Opacidade}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border
+                    Width="40"
+                    Height="40"
+                    VerticalAlignment="Top"
+                    Background="{x:Bind Pincel}"
+                    CornerRadius="8">
+                    <FontIcon
+                        FontSize="20"
+                        Foreground="White"
+                        Glyph="{x:Bind Icone}" />
+                </Border>
+                <StackPanel Grid.Column="1" Spacing="2">
+                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Nome}" />
+                    <TextBlock
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        MaxLines="2"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Text="{x:Bind Descricao}"
+                        TextTrimming="CharacterEllipsis"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Text="{x:Bind Situacao}"
+                        Visibility="Collapsed" />
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+
+        <Style x:Key="TituloDeModulo" BasedOn="{StaticResource BodyStrongTextBlockStyle}" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="Margin" Value="4,20,0,4" />
+        </Style>
+    </Page.Resources>
+
     <ScrollViewer>
-        <StackPanel Padding="32,24,32,32" Spacing="16">
-            <Grid ColumnSpacing="12">
+        <StackPanel Padding="36,20,36,36" Spacing="4">
+            <Grid ColumnSpacing="8">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="O que você precisa fazer?" />
-                <HyperlinkButton
+                <StackPanel Spacing="4">
+                    <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="O que você precisa fazer?" />
+                    <TextBlock
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Text="Seus arquivos são processados neste computador e nunca são enviados para a internet."
+                        TextWrapping="Wrap" />
+                </StackPanel>
+                <Button
+                    x:Name="BotaoConfiguracoes"
                     Grid.Column="1"
-                    VerticalAlignment="Center"
+                    VerticalAlignment="Top"
+                    AutomationProperties.Name="Configurações"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Click="AoAbrirConfiguracoes"
+                    ToolTipService.ToolTip="Configurações: tema claro ou escuro">
+                    <FontIcon FontSize="16" Glyph="&#xE713;" />
+                </Button>
+                <Button
+                    Grid.Column="2"
+                    VerticalAlignment="Top"
+                    AutomationProperties.Name="Sobre o app"
+                    Background="Transparent"
+                    BorderThickness="0"
                     Click="AoAbrirSobre"
-                    Content="Sobre o app" />
+                    ToolTipService.ToolTip="Sobre o app">
+                    <FontIcon FontSize="16" Glyph="&#xE946;" />
+                </Button>
             </Grid>
+
+            <AutoSuggestBox
+                x:Name="CaixaBusca"
+                Width="360"
+                Margin="0,16,0,0"
+                HorizontalAlignment="Left"
+                AutomationProperties.Name="Procurar ferramenta"
+                PlaceholderText="Procurar ferramenta"
+                QueryIcon="Find"
+                TextChanged="AoProcurar" />
+
             <TextBlock
+                x:Name="TextoNadaEncontrado"
+                Margin="4,20,0,0"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                Text="Seus arquivos são processados neste computador e nunca são enviados para a internet." />
+                Text="Nenhuma ferramenta corresponde à busca."
+                Visibility="Collapsed" />
 
-            <TextBlock Margin="0,12,0,0" Style="{StaticResource SubtitleTextBlockStyle}" Text="Organizar" />
-
+            <TextBlock x:Name="TituloOrganizar" Style="{StaticResource TituloDeModulo}" Text="Organizar" />
             <GridView
                 x:Name="GradeOrganizar"
+                AutomationProperties.Name="Organizar"
                 IsItemClickEnabled="True"
                 ItemClick="AoEscolherFerramenta"
-                SelectionMode="None">
-                <GridView.ItemTemplate>
-                    <DataTemplate x:DataType="local:Ferramenta">
-                        <Grid
-                            Width="260"
-                            Height="120"
-                            Padding="16"
-                            AutomationProperties.Name="{x:Bind Nome}"
-                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                            BorderThickness="1"
-                            ColumnSpacing="12"
-                            CornerRadius="8"
-                            Opacity="{x:Bind Opacidade}">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <FontIcon
-                                VerticalAlignment="Top"
-                                FontSize="24"
-                                Glyph="{x:Bind Icone}" />
-                            <StackPanel Grid.Column="1" Spacing="4">
-                                <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Nome}" />
-                                <TextBlock
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                    Style="{StaticResource CaptionTextBlockStyle}"
-                                    Text="{x:Bind Descricao}"
-                                    TextWrapping="Wrap" />
-                                <TextBlock
-                                    Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                                    Style="{StaticResource CaptionTextBlockStyle}"
-                                    Text="{x:Bind Situacao}" />
-                            </StackPanel>
-                        </Grid>
-                    </DataTemplate>
-                </GridView.ItemTemplate>
-            </GridView>
+                ItemTemplate="{StaticResource ModeloCartao}"
+                SelectionMode="None" />
 
-            <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Otimizar" />
-
-            <!--  Usa o mesmo modelo de cartão da grade acima, atribuído no código.  -->
+            <TextBlock x:Name="TituloOtimizar" Style="{StaticResource TituloDeModulo}" Text="Otimizar" />
             <GridView
                 x:Name="GradeOtimizar"
                 AutomationProperties.Name="Otimizar"
                 IsItemClickEnabled="True"
                 ItemClick="AoEscolherFerramenta"
+                ItemTemplate="{StaticResource ModeloCartao}"
                 SelectionMode="None" />
 
-            <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Converter" />
-
+            <TextBlock x:Name="TituloConverter" Style="{StaticResource TituloDeModulo}" Text="Converter" />
             <GridView
                 x:Name="GradeConverter"
                 AutomationProperties.Name="Converter"
                 IsItemClickEnabled="True"
                 ItemClick="AoEscolherFerramenta"
+                ItemTemplate="{StaticResource ModeloCartao}"
                 SelectionMode="None" />
 
-            <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Proteger" />
-
-            <GridView
-                x:Name="GradeProteger"
-                AutomationProperties.Name="Proteger"
-                IsItemClickEnabled="True"
-                ItemClick="AoEscolherFerramenta"
-                SelectionMode="None" />
-
-            <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Editar" />
-
+            <TextBlock x:Name="TituloEditar" Style="{StaticResource TituloDeModulo}" Text="Editar" />
             <GridView
                 x:Name="GradeEditar"
                 AutomationProperties.Name="Editar"
                 IsItemClickEnabled="True"
                 ItemClick="AoEscolherFerramenta"
+                ItemTemplate="{StaticResource ModeloCartao}"
+                SelectionMode="None" />
+
+            <TextBlock x:Name="TituloProteger" Style="{StaticResource TituloDeModulo}" Text="Proteger" />
+            <GridView
+                x:Name="GradeProteger"
+                AutomationProperties.Name="Proteger"
+                IsItemClickEnabled="True"
+                ItemClick="AoEscolherFerramenta"
+                ItemTemplate="{StaticResource ModeloCartao}"
                 SelectionMode="None" />
         </StackPanel>
     </ScrollViewer>

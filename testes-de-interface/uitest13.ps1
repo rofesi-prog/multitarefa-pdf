@@ -139,7 +139,7 @@ try {
     "  Senha: carregado = " + (Mensagem '*protegido ?*' 15)
     Clicar (Botao 'Numerar e salvar')
     Dialogo 1001 "$Dados\x.pdf"
-    "  Senha: resultado = " + (Mensagem 'comsenha_numerado.pdf*' 60)
+    "  Senha: resultado = " + (Mensagem 'x.pdf*' 60)
     "  app continua aberto: $(-not $proc.HasExited)"
     "FIM: todos os fluxos concluidos"
 }

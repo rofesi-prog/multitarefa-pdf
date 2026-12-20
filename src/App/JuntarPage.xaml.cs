@@ -22,6 +22,7 @@ public sealed partial class JuntarPage : Page
     public JuntarPage()
     {
         InitializeComponent();
+        Ferramenta.DaTela(typeof(JuntarPage))?.PreencherCabecalho(Selo, IconeDoSelo, DescricaoDaFerramenta);
         ListaArquivos.ItemsSource = _arquivos;
         _arquivos.CollectionChanged += (_, _) => AtualizarEstado();
         AtualizarEstado();

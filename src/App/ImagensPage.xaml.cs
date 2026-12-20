@@ -56,6 +56,7 @@ public sealed partial class ImagensPage : Page
     public ImagensPage()
     {
         InitializeComponent();
+        Ferramenta.DaTela(typeof(ImagensPage))?.PreencherCabecalho(Selo, IconeDoSelo, DescricaoDaFerramenta);
         ListaImagens.ItemsSource = _imagens;
         _imagens.CollectionChanged += (_, _) => AtualizarEstado();
         AtualizarEstado();

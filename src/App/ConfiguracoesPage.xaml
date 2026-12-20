@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="MultitarefaPdf_App.ConfiguracoesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:MultitarefaPdf_App"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel MaxWidth="760" Padding="36,20,36,36" HorizontalAlignment="Left" Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <Button
+                    AutomationProperties.Name="Voltar"
+                    Click="AoVoltar"
+                    Style="{StaticResource NavigationBackButtonNormalStyle}" />
+                <TextBlock
+                    VerticalAlignment="Center"
+                    Style="{StaticResource TitleTextBlockStyle}"
+                    Text="Configurações" />
+            </StackPanel>
+
+            <Grid
+                Margin="0,8,0,0"
+                Padding="20,16"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                ColumnSpacing="16"
+                CornerRadius="8"
+                RowSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <FontIcon VerticalAlignment="Top" FontSize="20" Glyph="&#xE790;" />
+                <StackPanel Grid.Column="1" Spacing="2">
+                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Aparência" />
+                    <TextBlock
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Text="Escolha se o app fica claro, escuro ou igual ao Windows. A mudança vale na hora e fica guardada para a próxima vez."
+                        TextWrapping="Wrap" />
+                </StackPanel>
+                <RadioButtons
+                    x:Name="EscolhaDeTema"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    AutomationProperties.Name="Tema"
+                    SelectionChanged="AoEscolherTema">
+                    <x:String>Usar o tema do Windows</x:String>
+                    <x:String>Claro</x:String>
+                    <x:String>Escuro</x:String>
+                </RadioButtons>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -17,17 +17,35 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="12">
+        <Grid Grid.Row="0" Margin="0,0,0,4" ColumnSpacing="14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
             <Button
                 x:Name="BotaoVoltar"
+                VerticalAlignment="Center"
                 AutomationProperties.Name="Voltar"
                 Click="AoVoltar"
                 Style="{StaticResource NavigationBackButtonNormalStyle}" />
-            <TextBlock
-                x:Name="Titulo"
+            <Border
+                x:Name="Selo"
+                Grid.Column="1"
+                Width="44"
+                Height="44"
                 VerticalAlignment="Center"
-                Style="{StaticResource TitleTextBlockStyle}" />
-        </StackPanel>
+                CornerRadius="10">
+                <FontIcon x:Name="IconeDoSelo" FontSize="22" Foreground="White" />
+            </Border>
+            <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                <TextBlock x:Name="Titulo" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <TextBlock
+                    x:Name="DescricaoDaFerramenta"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+        </Grid>
 
         <!--  Arquivo escolhido. Também aceita um PDF arrastado para cá.  -->
         <Grid
@@ -65,7 +83,18 @@
         <!--  Opções. Só o painel da ferramenta atual fica visível.  -->
         <Grid Grid.Row="2">
             <!--  As opções rolam quando a janela é baixa; a lista de Reordenar fica fora porque tem rolagem própria.  -->
-            <ScrollViewer HorizontalScrollBarVisibility="Disabled" HorizontalScrollMode="Disabled" VerticalScrollBarVisibility="Auto">
+            <ScrollViewer
+                x:Name="RolagemDasOpcoes"
+                HorizontalScrollBarVisibility="Disabled"
+                HorizontalScrollMode="Disabled"
+                VerticalScrollBarVisibility="Auto">
+            <Border
+                Padding="20,16,20,20"
+                VerticalAlignment="Top"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8">
             <Grid>
             <StackPanel x:Name="PainelDividir" Spacing="12" Visibility="Collapsed">
                 <RadioButtons x:Name="ModoDividir" Header="Como dividir" SelectedIndex="0" SelectionChanged="AoMudarModoDividir">
@@ -456,6 +485,7 @@
             </StackPanel>
 
             </Grid>
+            </Border>
             </ScrollViewer>
 
             <Grid x:Name="PainelReordenar" RowSpacing="8" Visibility="Collapsed">

@@ -27,6 +27,14 @@ uma ferramenta segue para outra) e miniaturas de página.
   numerar páginas, marca d'água, cabeçalho e rodapé, carimbar e imagem em PDF (só os valores
   padrão foram usados pela interface).
 - Identidade da Store já está no manifesto (`RodrigoFerreiraSilva.MultitarefaPDF`).
+- Visual (20/12/2026): tema claro, escuro ou igual ao Windows, escolhido em Configurações (ícone
+  de engrenagem na tela inicial) e guardado em `%LOCALAPPDATA%\MultitarefaPDF\preferencias.json`.
+  Os botões da barra de título e os diálogos acompanham o tema. A tela inicial tem busca e um
+  selo colorido por módulo (azul Organizar, verde Otimizar, laranja Converter, roxo Editar,
+  vermelho Proteger); as telas de ferramenta repetem o selo com a descrição, e as opções ficam
+  num cartão. Ícone próprio do app gerado por `scripts\gerar-icones.ps1` (todos os tamanhos em
+  `src\App\Assets` e o `AppIcon.ico`). Fotos de todas as telas nos dois temas:
+  `testes-de-interface\visual.ps1 -Tema Claro|Escuro`.
 
 Os motores ficam em `.tools\motores` (fora do git) e são copiados para a pasta `motores`
 do app na compilação: `gs\bin`, `gs\lib`, `gs\Resource`, `gs\iccprofiles` e `qpdf\bin`.

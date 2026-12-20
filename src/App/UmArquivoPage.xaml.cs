@@ -122,6 +122,8 @@ public sealed partial class UmArquivoPage : Page
             _ => ("Girar páginas", "Girar e salvar"),
         };
 
+        Ferramenta.DaTela(typeof(UmArquivoPage), _tipo)?.PreencherCabecalho(Selo, IconeDoSelo, DescricaoDaFerramenta);
+
         PainelComprimir.Visibility = Visivel(_tipo == TipoFerramenta.Comprimir);
         PainelReparar.Visibility = Visivel(_tipo == TipoFerramenta.Reparar);
         PainelImagem.Visibility = Visivel(_tipo == TipoFerramenta.ParaImagem);
@@ -134,6 +136,7 @@ public sealed partial class UmArquivoPage : Page
 
         PainelDividir.Visibility = Visivel(_tipo == TipoFerramenta.Dividir);
         PainelReordenar.Visibility = Visivel(_tipo == TipoFerramenta.Reordenar);
+        RolagemDasOpcoes.Visibility = Visivel(_tipo != TipoFerramenta.Reordenar);
         PainelPaginas.Visibility = Visivel(_tipo is TipoFerramenta.Extrair or TipoFerramenta.Excluir or TipoFerramenta.Girar);
         ComboGiro.Visibility = Visivel(_tipo == TipoFerramenta.Girar);
 

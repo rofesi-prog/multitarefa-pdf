@@ -4,7 +4,7 @@
 
 ## Resumo
 
-O Multitarefa PDF não coleta, não guarda e não envia nenhum dado seu. Ele não se conecta à
+O Multitarefa PDF não coleta e não envia nenhum dado seu, e só guarda a sua escolha de tema. Ele não se conecta à
 internet, não tem conta nem cadastro, não exibe anúncios e não usa telemetria nem rastreamento.
 Todo o trabalho acontece no seu computador.
 
@@ -31,11 +31,12 @@ O app abre o arquivo só para leitura e com as macros desligadas, e no Word e no
 ele não entre na lista de arquivos recentes. O PowerPoint trabalha sobre uma cópia temporária.
 Esses programas são da Microsoft e seguem as configurações de privacidade do próprio Office.
 
-## O que o app não guarda
+## O que o app guarda
 
-O app não guarda histórico de arquivos abertos, preferências, estatísticas de uso nem relatórios
-de erro. A janela do Windows de escolher arquivos pode lembrar a última pasta usada; isso é feito
-pelo Windows, não pelo app.
+O app guarda uma única preferência: o tema escolhido em Configurações (claro, escuro ou igual ao
+Windows), num arquivo pequeno no seu computador. Ele não guarda histórico de arquivos abertos,
+estatísticas de uso nem relatórios de erro. A janela do Windows de escolher arquivos pode lembrar
+a última pasta usada; isso é feito pelo Windows, não pelo app.
 
 ## Links
 

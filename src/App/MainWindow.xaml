@@ -20,7 +20,7 @@
 
         <TitleBar x:Name="AppTitleBar" Title="Multitarefa PDF">
             <TitleBar.IconSource>
-                <ImageIconSource ImageSource="Assets/AppIcon.ico" />
+                <ImageIconSource ImageSource="ms-appx:///Assets/Logo-256.png" />
             </TitleBar.IconSource>
         </TitleBar>
 
