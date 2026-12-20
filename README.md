@@ -28,7 +28,8 @@ uma ferramenta segue para outra) e miniaturas de página.
   padrão foram usados pela interface).
 - Identidade da Store já está no manifesto (`RodrigoFerreiraSilva.MultitarefaPDF`).
 - Visual (20/12/2026): tema claro, escuro ou igual ao Windows, escolhido em Configurações (ícone
-  de engrenagem na tela inicial) e guardado em `%LOCALAPPDATA%\MultitarefaPDF\preferencias.json`.
+  de engrenagem na tela inicial) e guardado em `%LOCALAPPDATA%\MultitarefaPDF\preferencias.json` (no app instalado pela
+  Store, na área privada do pacote).
   Os botões da barra de título e os diálogos acompanham o tema. A tela inicial tem busca e um
   selo colorido por módulo (azul Organizar, verde Otimizar, laranja Converter, roxo Editar,
   vermelho Proteger); as telas de ferramenta repetem o selo com a descrição, e as opções ficam
@@ -191,6 +192,13 @@ um arquivo, lote com arquivo protegido e falso, encadeamento com Juntar e cancel
 com as páginas certas, nenhum programa do Office ficou aberto e não sobrou nada na pasta temporária,
 nem na área privada do pacote. O app não gravou nada na própria pasta de instalação, que na Store
 é somente leitura. Ghostscript e QPDF estão dentro do pacote, em `motores`.
+
+Conferido de novo depois do visual novo (mesmo dia, mesmo método): o `uitest14.ps1 -Aumid` passou
+outra vez, e o `visual.ps1 -Aumid` fotografou todas as telas do app instalado nos temas claro e
+escuro, sem diferença em relação à compilação comum. O ícone novo aparece na barra de título, na
+tela Sobre e na barra de tarefas. No app instalado o tema fica na área privada do pacote
+(`%LOCALAPPDATA%\Packages\<família do pacote>\LocalCache\Local\MultitarefaPDF\preferencias.json`),
+que o Windows apaga ao desinstalar.
 
 Gerar o pacote:
 `dotnet build src\App -c Release -p:Platform=x64 -p:GenerateAppxPackageOnBuild=true -p:AppxBundle=Never`

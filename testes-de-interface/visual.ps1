@@ -1,4 +1,4 @@
-﻿param([string]$Exe, [string]$Dados, [string]$Saida, [string]$Prefixo = "tela", [string]$Tema)
+﻿param([string]$Exe, [string]$Dados, [string]$Saida, [string]$Prefixo = "tela", [string]$Tema, [string]$Aumid)
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 $ErrorActionPreference = 'Stop'
 $AE = [System.Windows.Automation.AutomationElement]
@@ -95,6 +95,7 @@ public static class Foto { [DllImport("user32.dll")] public static extern bool P
 function Fotografar([string]$arquivo) { $h=(Get-Process -Id $proc.Id).MainWindowHandle; $r=New-Object Foto+RECT; [Foto]::GetWindowRect($h,[ref]$r) | Out-Null; $b=New-Object Drawing.Bitmap ($r.R-$r.L),($r.B-$r.T); $g=[Drawing.Graphics]::FromImage($b); $dc=$g.GetHdc(); [Foto]::PrintWindow($h,$dc,2) | Out-Null; $g.ReleaseHdc($dc); $b.Save($arquivo); $g.Dispose(); $b.Dispose() }
 # Auditoria visual: fotografa cada tela do app. Uso:
 #   visual.ps1 -Exe <MultitarefaPdf.App.exe> -Dados <testes-de-interface\dados\ados> -Saida <pasta> [-Prefixo claro] [-Tema Claro|Escuro]
+# Com -Aumid <familia_do_pacote>!App no lugar de -Exe, abre o app empacotado instalado.
 # Com -Tema, escolhe o tema em Configuracoes antes das fotos e, no fim, volta para "Usar o tema do Windows".
 New-Item -ItemType Directory -Force $Saida | Out-Null
 function Foto([string]$nome) { Start-Sleep -Milliseconds 900; Fotografar (Join-Path $Saida "$Prefixo-$nome.png") }
@@ -108,7 +109,12 @@ function EscolherTema([string]$nome) {
 function Rolar([double]$pct) {
     foreach ($e in (Todos (Janela))) { $p = $null; try { if ($e.TryGetCurrentPattern([System.Windows.Automation.ScrollPattern]::Pattern, [ref]$p) -and $p.Current.VerticallyScrollable) { $p.SetScrollPercent(-1, $pct); return } } catch {} }
 }
-$script:proc = Start-Process $Exe -PassThru
+if ($Aumid) {
+    $antes = @(Get-Process MultitarefaPdf.App -ErrorAction SilentlyContinue | ForEach-Object { $_.Id })
+    Start-Process "shell:AppsFolder\$Aumid"
+    $script:proc = Esperar { Get-Process MultitarefaPdf.App -ErrorAction SilentlyContinue | Where-Object { $antes -notcontains $_.Id } | Select-Object -First 1 } 30 'processo do app'
+}
+else { $script:proc = Start-Process $Exe -PassThru }
 try {
     Esperar { (Get-Process -Id $proc.Id).MainWindowHandle -ne 0 } 30 'janela do app' | Out-Null
     Start-Sleep -Seconds 3
