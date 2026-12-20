@@ -115,5 +115,8 @@ try {
     # Barra de título: aparece com 16 a 32 px conforme a escala da tela, então vai sem as linhas.
     Salvar ([Icone]::Quadrado(64, $true)) 'Logo-Barra.png'
     [Icone]::SalvarIco((Join-Path $Destino 'AppIcon.ico'), [int[]](16, 20, 24, 32, 40, 48, 64, 256)); '  AppIcon.ico'
+    # Logo para a página da loja no Partner Center (campo 1:1, 300x300).
+    $loja = Join-Path $PSScriptRoot '..\loja'
+    if (Test-Path $loja) { [Icone]::Quadrado(300).Save((Join-Path (Resolve-Path $loja).Path 'logo-300.png'), [System.Drawing.Imaging.ImageFormat]::Png); '  loja\logo-300.png' }
 }
 finally { [Icone]::Completo.Dispose(); [Icone]::Simples.Dispose() }

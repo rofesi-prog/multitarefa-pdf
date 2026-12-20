@@ -133,7 +133,8 @@ caracteres): use o título da ferramenta, por exemplo "Junte vários PDFs na ord
 
 ## Logo da loja
 
-`arte\icone.png` (1024x1024) no campo de logotipo 1:1 (300x300 ou maior).
+`loja\logo-300.png` (300x300) no campo de logotipo 1:1. Se algum campo pedir imagem maior, use
+`arte\icone.png` (1024x1024).
 
 ---
 
