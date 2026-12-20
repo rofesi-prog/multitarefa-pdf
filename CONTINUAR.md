@@ -51,7 +51,10 @@ trocaria as quebras de linha de alguns PDFs de teste e os corromperia.
   20/12/2026 (`loja\pacote`, fora do git) e aprovado no Windows App Certification Kit (resultado
   geral PASS; os dois testes que falharam são opcionais e apontam arquivos do Windows App SDK, do
   .NET e do Ghostscript, não código do app). Textos e capturas da página da loja em `loja\`.
-  Falta: o envio no Partner Center (com o Rodrigo). A política de privacidade está pronta
+  Envio 1 (versão 1.0.0.0) feito no Partner Center em 20/12/2026 e em certificação, com
+  publicação automática quando passar. Se reprovar, o relatório do Partner Center diz o motivo.
+  Próximas versões: subir o número (1.0.1.0, 1.1.0.0…), gerar outro `.msixupload` e criar um
+  novo envio trocando só o pacote. A política de privacidade está pronta
   (`PRIVACIDADE.md`).
 - Encadeamento automático (uma sequência salva aplicada a um lote).
 - Testes pela interface que não foram feitos: arrastar e soltar, cancelar e as opções não
