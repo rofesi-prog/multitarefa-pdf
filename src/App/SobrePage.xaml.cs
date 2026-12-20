@@ -33,6 +33,7 @@ public sealed partial class SobrePage : Page
         InitializeComponent();
         TextoVersao.Text = $"Versão {LerVersao()}";
         ListaComponentes.ItemsSource = Componentes;
+        LinkPrivacidade.NavigateUri = new Uri(EnderecoCodigoFonte + "/blob/main/PRIVACIDADE.md");
 
         if (Uri.TryCreate(EnderecoCodigoFonte, UriKind.Absolute, out var endereco))
         {

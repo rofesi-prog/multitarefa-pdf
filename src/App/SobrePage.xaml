@@ -26,6 +26,10 @@
             <TextBlock
                 Text="Ferramentas para trabalhar com PDF. Seus arquivos são processados neste computador e nunca são enviados para a internet."
                 TextWrapping="Wrap" />
+            <HyperlinkButton
+                x:Name="LinkPrivacidade"
+                Padding="0"
+                Content="Política de privacidade" />
 
             <TextBlock Margin="0,12,0,0" Style="{StaticResource BodyStrongTextBlockStyle}" Text="Licença" />
             <TextBlock

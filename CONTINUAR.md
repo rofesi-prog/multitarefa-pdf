@@ -44,8 +44,8 @@ trocaria as quebras de linha de alguns PDFs de teste e os corromperia.
   20/12/2026 com Office em PDF; ver "Pacote MSIX" no `README.md`. Falta testar instalando o
   pacote assinado, como a Store fará.
 - Publicação na Store: conta no Partner Center, reserva do nome, identidade do pacote no
-  `Package.appxmanifest`, pacotes `.msixupload`, Windows App Certification Kit, política de
-  privacidade e página do app na loja.
+  `Package.appxmanifest`, pacotes `.msixupload`, Windows App Certification Kit e página do app
+  na loja. A política de privacidade está pronta (`PRIVACIDADE.md`).
 - Encadeamento automático (uma sequência salva aplicada a um lote).
 - Testes pela interface que não foram feitos: arrastar e soltar, cancelar e as opções não
   padrão de várias telas.

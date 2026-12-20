@@ -139,6 +139,8 @@ Compilar o app: `dotnet build src\App -c Debug -p:Platform=x64`
   estão no repositório, e a tela "Sobre" mostra a licença e os componentes de terceiros.
   O código-fonte está publicado em https://github.com/rofesi-prog/multitarefa-pdf (desde
   20/12/2026), e a tela "Sobre" mostra esse endereço, como a AGPL exige.
+- Política de privacidade: [`PRIVACIDADE.md`](PRIVACIDADE.md). O endereço dela no GitHub vai na
+  página da Store e no link da tela "Sobre"; se o arquivo mudar de nome, os dois quebram.
 - PDF de proteção antiga (128 bits) cuja senha tem símbolo fora do alfabeto ocidental (€, –):
   o QPDF não consegue usar a senha. Proteger, Comprimir e as conversões explicam isso e
   orientam a tirar a senha no programa que criou o arquivo; o app não contorna.
