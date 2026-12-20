@@ -44,11 +44,14 @@ trocaria as quebras de linha de alguns PDFs de teste e os corromperia.
   20/12/2026 com Office em PDF; ver "Pacote MSIX" no `README.md`. Falta testar instalando o
   pacote assinado, como a Store fará.
 - Publicação na Store: a conta no Partner Center existe e o nome está reservado. Store ID
-  `9NCJZZB9MCSL` (página: https://apps.microsoft.com/detail/9NCJZZB9MCSL). A identidade do
+  `9N6M2MCQ1XLB` (página: https://apps.microsoft.com/detail/9N6M2MCQ1XLB). A identidade do
   `Package.appxmanifest` (Name, Publisher `CN=31E28ACF-73FE-4A9C-970D-AB135A857C6B`,
   PublisherDisplayName) foi conferida com a do Partner Center em 20/12/2026, e a família do pacote
-  é `RodrigoFerreiraSilva.MultitarefaPDF_r1setxzbp1nc2`. Falta: pacotes `.msixupload`, Windows
-  App Certification Kit e página do app na loja. A política de privacidade está pronta
+  é `RodrigoFerreiraSilva.MultitarefaPDF_r1setxzbp1nc2`. Pacote de envio 1.0.0.0 x64 gerado em
+  20/12/2026 (`loja\pacote`, fora do git) e aprovado no Windows App Certification Kit (resultado
+  geral PASS; os dois testes que falharam são opcionais e apontam arquivos do Windows App SDK, do
+  .NET e do Ghostscript, não código do app). Textos e capturas da página da loja em `loja\`.
+  Falta: o envio no Partner Center (com o Rodrigo). A política de privacidade está pronta
   (`PRIVACIDADE.md`).
 - Encadeamento automático (uma sequência salva aplicada a um lote).
 - Testes pela interface que não foram feitos: arrastar e soltar, cancelar e as opções não
@@ -64,6 +67,7 @@ Os scripts em `testes-de-interface` são PowerShell com UIAutomation. Os mais re
 - `uitest14.ps1`: Office em PDF (um arquivo, lote com arquivo protegido e falso, encadeamento com
   Juntar e cancelar). Usa `dados\office` (gerados pelo próprio Office) e precisa do Office.
   Com `-Aumid <família do pacote>!App` no lugar de `-Exe`, abre o app empacotado instalado.
+- `capturas-loja.ps1`: capturas de 1366x768 para a página da Store (`-Aumid ... -Tema Claro|Escuro`).
 - `visual.ps1`: fotografa todas as telas (`-Saida <pasta> -Prefixo <nome> -Tema Claro|Escuro`;
   `-Aumid` no lugar de `-Exe` para o app empacotado),
   usado na auditoria visual. Com `-Tema`, troca o tema em Configurações e volta ao do Windows no fim.

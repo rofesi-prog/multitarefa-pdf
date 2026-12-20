@@ -12,3 +12,6 @@ MultitarefaPdf-transferencia.zip
 testes-de-interface/dados/ver/
 # Conversa da sessão anterior: fica só neste PC.
 memoria/
+
+# Pacote de envio para a Store (gerado; vai pelo Partner Center, não pelo git).
+loja/pacote/

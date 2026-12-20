@@ -202,7 +202,14 @@ tela Sobre e na barra de tarefas. No app instalado o tema fica na área privada 
 (`%LOCALAPPDATA%\Packages\<família do pacote>\LocalCache\Local\MultitarefaPDF\preferencias.json`),
 que o Windows apaga ao desinstalar.
 
-Gerar o pacote:
+Pacote de envio para a Store (20/12/2026): 1.0.0.0, só x64, família Windows.Desktop. Aprovado
+no Windows App Certification Kit (22 de 24 testes; os 2 que falharam são opcionais e só
+apontam bibliotecas de terceiros). Gerar:
+`dotnet build src\App -c Release -p:Platform=x64 -p:GenerateAppxPackageOnBuild=true -p:UapAppxPackageBuildMode=StoreUpload -p:AppxBundle=Never -p:AppxSymbolPackageEnabled=false -p:AppxPackageDir=<pasta>\`
+(sem `AppxSymbolPackageEnabled=false` a compilação falha por falta do `mspdbcmf.exe` do Visual
+Studio). Textos e capturas da página da loja ficam em `loja\`.
+
+Gerar o pacote de teste:
 `dotnet build src\App -c Release -p:Platform=x64 -p:GenerateAppxPackageOnBuild=true -p:AppxBundle=Never`
 (sai em `src\App\AppPackages`, que fica fora do git).
 
