@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+*.user
+AppPackages/
+BundleArtifacts/
+*.pfx
+.tools/
+__pycache__/
+*.pyc
+MultitarefaPdf-transferencia.zip
+testes-de-interface/dados/ver/
+# Conversa da sessão anterior: fica só neste PC.
+memoria/

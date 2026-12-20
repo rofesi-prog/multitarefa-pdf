@@ -1,0 +1,71 @@
+# Como continuar em outra máquina
+
+Este arquivo acompanha o zip de transferência. O estado do projeto, as regras e as pendências
+estão no `README.md`; aqui fica só o que é preciso para retomar o trabalho.
+
+## O que há no zip
+
+- O projeto inteiro (`src`, `tests`, `prototipos`, licenças, `README.md`), sem as pastas
+  geradas na compilação (`bin`, `obj`, `.vs`).
+- `.tools\motores`: Ghostscript 10.08.1 e QPDF 12.4.3. Fica fora do Git e é obrigatória: sem
+  ela o app avisa que falta o componente e boa parte dos testes falha.
+- `testes-de-interface`: os scripts de automação da interface e os arquivos de teste.
+- `memoria`: a conversa completa da sessão em que o projeto foi construído (`conversa.jsonl`).
+  A pasta de memória do assistente estava vazia: o que ele sabe do projeto está no `README.md`,
+  neste arquivo e na conversa.
+
+Não foram incluídos: os instaladores baixados (`.tools\downloads`), as cópias de instalação do
+Ghostscript e do QPDF (`.tools\gs`, `.tools\qpdf`) e o PDFium (`.tools\pdfium`), que ficou sem uso.
+
+## Preparar a outra máquina
+
+1. Extraia o zip numa pasta de caminho curto, de preferência `C:\Projeto_pessoal`.
+2. Instale o SDK do .NET 10. Nesta máquina ele estava em `C:\dotnet`, fora do PATH; se na
+   outra estiver instalado normalmente, troque `C:\dotnet\dotnet.exe` por `dotnet` nos comandos.
+3. Ligue o Modo de Desenvolvedor do Windows se for rodar o app empacotado.
+4. Confira:
+   - `dotnet test tests\Core.Tests` deve passar os 244 testes.
+   - `dotnet build src\App -c Debug -p:Platform=x64` deve compilar sem erros.
+   - O app fica em `src\App\bin\x64\Debug\net10.0-windows10.0.26100.0\win-x64\MultitarefaPdf.App.exe`.
+
+## Git
+
+O repositório existe (`git init` feito, ramo `main`), mas não tem nenhum commit e não tem autor
+configurado. Antes do primeiro commit, defina nome e e-mail: eles ficam gravados no commit e
+serão públicos quando o código for publicado.
+
+## O que falta
+
+- Office em PDF está pronto (20/12/2026, num PC com Office 16). Os testes dele precisam do Office
+  instalado; sem ele, terminam sem verificar nada.
+- Conferir o pacote MSIX com a lista reduzida de pacotes do Windows App SDK.
+- Publicar o código-fonte e pôr o endereço em `EnderecoCodigoFonte`
+  (`src\App\SobrePage.xaml.cs`): a AGPL exige esse link antes de o app ir para a Store.
+- Encadeamento automático (uma sequência salva aplicada a um lote).
+- Testes pela interface que não foram feitos: arrastar e soltar, cancelar e as opções não
+  padrão de várias telas.
+
+## Testes de interface
+
+Os scripts em `testes-de-interface` são PowerShell com UIAutomation. Os mais recentes:
+
+- `uitest11.ps1`: lote, encadeamento e avisos de PDF/A e de assinatura.
+- `uitest12.ps1`: miniaturas, extrair e reordenar.
+- `uitest13.ps1`: dividir por intervalos, comprimir até um tamanho e PDF com senha.
+- `uitest14.ps1`: Office em PDF (um arquivo, lote com arquivo protegido e falso, encadeamento com
+  Juntar e cancelar). Usa `dados\office` (gerados pelo próprio Office) e precisa do Office.
+
+Os anteriores a `uitest11` procuram o botão "Escolher arquivo", que nas ferramentas com lote
+passou a se chamar "Escolher arquivos"; precisam desse ajuste para rodar de novo.
+
+Uso: `powershell -ExecutionPolicy Bypass -File uitest11.ps1 -Exe <caminho do exe> -Dados <pasta dados>`.
+Os scripts gravam capturas e resultados na pasta `ver`, ao lado de `dados` (crie-a vazia antes).
+Arquivos salvos pelo diálogo "Salvar como" vão para Documentos com o nome sugerido. As senhas
+que aparecem nos scripts são valores inventados para teste.
+
+## Para o assistente que continuar
+
+- Responder em português do Brasil.
+- Só fazer commit quando pedido.
+- Fluxo que funcionou: implementar, testar pela interface com automação, revisar com agentes
+  (cada achado conferido por um verificador), corrigir o que for confirmado e atualizar o README.

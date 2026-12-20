@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="MultitarefaPdf_App.UmArquivoPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:MultitarefaPdf_App"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Padding="32,24,32,24" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="12">
+            <Button
+                x:Name="BotaoVoltar"
+                AutomationProperties.Name="Voltar"
+                Click="AoVoltar"
+                Style="{StaticResource NavigationBackButtonNormalStyle}" />
+            <TextBlock
+                x:Name="Titulo"
+                VerticalAlignment="Center"
+                Style="{StaticResource TitleTextBlockStyle}" />
+        </StackPanel>
+
+        <!--  Arquivo escolhido. Também aceita um PDF arrastado para cá.  -->
+        <Grid
+            Grid.Row="1"
+            Padding="16"
+            AllowDrop="True"
+            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            BorderThickness="1"
+            ColumnSpacing="12"
+            CornerRadius="8"
+            DragOver="AoArrastarSobre"
+            Drop="AoSoltar">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <FontIcon VerticalAlignment="Center" Glyph="&#xEA90;" />
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock x:Name="TextoArquivo" Text="Arraste um PDF para cá ou escolha um arquivo." TextTrimming="CharacterEllipsis" />
+                <TextBlock
+                    x:Name="TextoDetalhe"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+            <Button
+                x:Name="BotaoEscolher"
+                Grid.Column="2"
+                Click="AoEscolher"
+                Content="Escolher arquivo" />
+        </Grid>
+
+        <!--  Opções. Só o painel da ferramenta atual fica visível.  -->
+        <Grid Grid.Row="2">
+            <!--  As opções rolam quando a janela é baixa; a lista de Reordenar fica fora porque tem rolagem própria.  -->
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled" HorizontalScrollMode="Disabled" VerticalScrollBarVisibility="Auto">
+            <Grid>
+            <StackPanel x:Name="PainelDividir" Spacing="12" Visibility="Collapsed">
+                <RadioButtons x:Name="ModoDividir" Header="Como dividir" SelectedIndex="0" SelectionChanged="AoMudarModoDividir">
+                    <x:String>A cada tantas páginas</x:String>
+                    <x:String>Por intervalos</x:String>
+                </RadioButtons>
+                <NumberBox
+                    x:Name="PaginasPorParte"
+                    Width="200"
+                    HorizontalAlignment="Left"
+                    Header="Páginas por arquivo"
+                    Minimum="1"
+                    SpinButtonPlacementMode="Inline"
+                    Value="1" />
+                <TextBox
+                    x:Name="IntervalosDividir"
+                    Height="120"
+                    AcceptsReturn="True"
+                    Header="Um intervalo por linha; cada linha vira um arquivo"
+                    PlaceholderText="1-3&#x0a;4-10&#x0a;11-"
+                    Visibility="Collapsed" />
+            </StackPanel>
+
+            <StackPanel x:Name="PainelComprimir" Spacing="12" Visibility="Collapsed">
+                <RadioButtons x:Name="ModoComprimir" Header="Quanto comprimir" SelectedIndex="1" SelectionChanged="AoMudarModoComprimir">
+                    <x:String>Leve: boa para imprimir</x:String>
+                    <x:String>Média: boa para ler na tela e enviar por e-mail</x:String>
+                    <x:String>Forte: menor arquivo, imagens menos nítidas</x:String>
+                    <x:String>Até um tamanho, com a melhor qualidade que couber</x:String>
+                </RadioButtons>
+                <NumberBox
+                    x:Name="TamanhoAlvo"
+                    Width="200"
+                    HorizontalAlignment="Left"
+                    Header="Tamanho máximo, em MB"
+                    Minimum="0.1"
+                    SmallChange="1"
+                    SpinButtonPlacementMode="Inline"
+                    Visibility="Collapsed"
+                    Value="5" />
+                <TextBlock
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    Text="A compressão reduz a resolução das imagens. Textos e tabelas digitados continuam nítidos."
+                    TextWrapping="Wrap" />
+            </StackPanel>
+
+            <TextBlock
+                x:Name="PainelReparar"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Text="O reparo relê o arquivo e grava uma cópia com a estrutura reconstruída. Use quando um PDF não abre, abre com erro ou é recusado por outro sistema. O original não é alterado."
+                TextWrapping="Wrap"
+                Visibility="Collapsed" />
+
+            <StackPanel x:Name="PainelImagem" Spacing="12" Visibility="Collapsed">
+                <RadioButtons x:Name="FormatoDaImagem" Header="Formato" SelectedIndex="0">
+                    <x:String>PNG: mais nítido, melhor para texto e tabelas</x:String>
+                    <x:String>JPG: arquivos menores, melhor para fotos e digitalizações</x:String>
+                </RadioButtons>
+                <ComboBox
+                    x:Name="QualidadeDaImagem"
+                    Width="320"
+                    Header="Qualidade"
+                    SelectedIndex="1">
+                    <ComboBoxItem Content="Tela (100 dpi): arquivos pequenos" Tag="100" />
+                    <ComboBoxItem Content="Padrão (150 dpi)" Tag="150" />
+                    <ComboBoxItem Content="Impressão (300 dpi): arquivos grandes" Tag="300" />
+                </ComboBox>
+                <TextBox
+                    x:Name="PaginasDaImagem"
+                    Header="Páginas (em branco para todas)"
+                    PlaceholderText="Exemplo: 1-3, 5, 8-" />
+                <TextBlock
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    Text="Cada página vira um arquivo de imagem na pasta que você escolher, com o nome do PDF e o número da página."
+                    TextWrapping="Wrap" />
+            </StackPanel>
+
+            <TextBlock
+                x:Name="PainelTexto"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Text="O texto do documento é gravado num arquivo .txt, que abre no Bloco de Notas, no Word e no Excel. Funciona com PDF que tem texto selecionável; uma digitalização (foto das páginas) não tem texto para extrair."
+                TextWrapping="Wrap"
+                Visibility="Collapsed" />
+
+            <StackPanel x:Name="PainelNumerar" Spacing="12" Visibility="Collapsed">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="25*" MaxWidth="250" />
+                        <ColumnDefinition Width="25*" MaxWidth="250" />
+                        <ColumnDefinition Width="16*" MaxWidth="160" />
+                        <ColumnDefinition Width="0.001*" />
+                    </Grid.ColumnDefinitions>
+                    <ComboBox x:Name="PosicaoDoNumero" HorizontalAlignment="Stretch" Header="Posição" SelectedIndex="1">
+                        <ComboBoxItem Content="Embaixo, à esquerda" />
+                        <ComboBoxItem Content="Embaixo, no centro" />
+                        <ComboBoxItem Content="Embaixo, à direita" />
+                        <ComboBoxItem Content="Em cima, à esquerda" />
+                        <ComboBoxItem Content="Em cima, no centro" />
+                        <ComboBoxItem Content="Em cima, à direita" />
+                    </ComboBox>
+                    <ComboBox x:Name="FormatoDoNumero" Grid.Column="1" HorizontalAlignment="Stretch" Header="Formato" SelectedIndex="0">
+                        <ComboBoxItem Content="1" />
+                        <ComboBoxItem Content="1 de 10" />
+                        <ComboBoxItem Content="Página 1" />
+                        <ComboBoxItem Content="Página 1 de 10" />
+                    </ComboBox>
+                    <ComboBox x:Name="LetraDoNumero" Grid.Column="2" HorizontalAlignment="Stretch" Header="Tamanho da letra" SelectedIndex="1">
+                        <ComboBoxItem Content="Pequena" Tag="8" />
+                        <ComboBoxItem Content="Normal" Tag="10" />
+                        <ComboBoxItem Content="Grande" Tag="14" />
+                    </ComboBox>
+                </Grid>
+                <StackPanel Orientation="Horizontal" Spacing="16">
+                    <NumberBox
+                        x:Name="PrimeiroNumero"
+                        Width="250"
+                        Header="Começar a contar em"
+                        Minimum="0"
+                        Maximum="999999"
+                        SpinButtonPlacementMode="Inline"
+                        Value="1" />
+                    <NumberBox
+                        x:Name="PrimeiraPaginaNumerada"
+                        Width="250"
+                        Header="Numerar a partir da página"
+                        Minimum="1"
+                        SpinButtonPlacementMode="Inline"
+                        Value="1" />
+                </StackPanel>
+                <TextBlock
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    Text="O número é escrito em preto, a 1 cm da borda, por cima do conteúdo da página. Para deixar a capa sem número, numere a partir da página 2."
+                    TextWrapping="Wrap" />
+            </StackPanel>
+
+            <StackPanel x:Name="PainelMarca" Spacing="12" Visibility="Collapsed">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MaxWidth="692" />
+                        <ColumnDefinition Width="0.001*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox
+                        x:Name="TextoDaMarca"
+                        Header="Texto da marca d'água"
+                        MaxLength="60"
+                        PlaceholderText="Por exemplo: CÓPIA, CONFIDENCIAL, SEM VALOR FISCAL" />
+                </Grid>
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MaxWidth="161" />
+                        <ColumnDefinition Width="*" MaxWidth="161" />
+                        <ColumnDefinition Width="*" MaxWidth="161" />
+                        <ColumnDefinition Width="*" MaxWidth="161" />
+                        <ColumnDefinition Width="0.001*" />
+                    </Grid.ColumnDefinitions>
+                    <ComboBox x:Name="DirecaoDaMarca" HorizontalAlignment="Stretch" Header="Direção" SelectedIndex="0">
+                        <ComboBoxItem Content="Na diagonal" />
+                        <ComboBoxItem Content="Deitada" />
+                    </ComboBox>
+                    <ComboBox x:Name="CorDaMarca" Grid.Column="1" HorizontalAlignment="Stretch" Header="Cor" SelectedIndex="0">
+                        <ComboBoxItem Content="Cinza" />
+                        <ComboBoxItem Content="Vermelha" />
+                        <ComboBoxItem Content="Azul" />
+                        <ComboBoxItem Content="Preta" />
+                    </ComboBox>
+                    <ComboBox x:Name="ForcaDaMarca" Grid.Column="2" HorizontalAlignment="Stretch" Header="Intensidade" SelectedIndex="1">
+                        <ComboBoxItem Content="Bem clara" Tag="0.12" />
+                        <ComboBoxItem Content="Clara" Tag="0.25" />
+                        <ComboBoxItem Content="Média" Tag="0.45" />
+                        <ComboBoxItem Content="Forte" Tag="0.7" />
+                    </ComboBox>
+                    <ComboBox x:Name="TamanhoDaMarca" Grid.Column="3" HorizontalAlignment="Stretch" Header="Tamanho" SelectedIndex="1">
+                        <ComboBoxItem Content="Pequeno" Tag="0.4" />
+                        <ComboBoxItem Content="Médio" Tag="0.7" />
+                        <ComboBoxItem Content="Grande" Tag="0.9" />
+                    </ComboBox>
+                </Grid>
+                <TextBlock
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    Text="A marca vai no meio de todas as páginas, por cima do conteúdo, que continua legível por baixo dela. Ela passa a fazer parte do PDF novo; o arquivo original não muda."
+                    TextWrapping="Wrap" />
+            </StackPanel>
+
+            <StackPanel x:Name="PainelCabecalho" Spacing="12" Visibility="Collapsed">
+                <Grid ColumnSpacing="16" RowSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MaxWidth="289" />
+                        <ColumnDefinition Width="*" MaxWidth="289" />
+                        <ColumnDefinition Width="*" MaxWidth="289" />
+                        <ColumnDefinition Width="0.001*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBox x:Name="CabecalhoEsquerda" Header="Em cima, à esquerda" MaxLength="150" />
+                    <TextBox x:Name="CabecalhoCentro" Grid.Column="1" Header="Em cima, no centro" MaxLength="150" />
+                    <TextBox x:Name="CabecalhoDireita" Grid.Column="2" Header="Em cima, à direita" MaxLength="150" />
+                    <TextBox x:Name="RodapeEsquerda" Grid.Row="1" Header="Embaixo, à esquerda" MaxLength="150" />
+                    <TextBox x:Name="RodapeCentro" Grid.Row="1" Grid.Column="1" Header="Embaixo, no centro" MaxLength="150" />
+                    <TextBox x:Name="RodapeDireita" Grid.Row="1" Grid.Column="2" Header="Embaixo, à direita" MaxLength="150" />
+                </Grid>
+                <TextBlock
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    Text="Preencha só os campos que quiser. Estes códigos são trocados em cada página: {pagina} (ou {página}) pelo número da página, {total} pelo total de páginas, {data} pela data de hoje e {arquivo} pelo nome do arquivo. Exemplo: Página {pagina} de {total}"
+                    TextWrapping="Wrap" />
+                <StackPanel Orientation="Horizontal" Spacing="16">
+                    <ComboBox x:Name="LetraDoCabecalho" Width="200" Header="Tamanho da letra" SelectedIndex="1">
+                        <ComboBoxItem Content="Pequena" Tag="8" />
+                        <ComboBoxItem Content="Normal" Tag="10" />
+                        <ComboBoxItem Content="Grande" Tag="14" />
+                    </ComboBox>
+                    <NumberBox
+                        x:Name="PrimeiraPaginaComCabecalho"
+                        Width="250"
+                        Header="Escrever a partir da página"
+                        Minimum="1"
+                        SpinButtonPlacementMode="Inline"
+                        Value="1" />
+                </StackPanel>
+                <TextBlock
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    Text="O texto é escrito em preto, a 1 cm da borda, por cima do conteúdo da página. Texto comprido para a linha sai com letra menor; se não couber nem assim, o app avisa."
+                    TextWrapping="Wrap" />
+            </StackPanel>
+
+            <StackPanel x:Name="PainelCarimbo" Spacing="12" Visibility="Collapsed">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MaxWidth="250" />
+                        <ColumnDefinition Width="2*" MaxWidth="426" />
+                        <ColumnDefinition Width="0.001*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox
+                        x:Name="DizerDoCarimbo"
+                        Header="Dizer do carimbo"
+                        MaxLength="40"
+                        Text="PAGO" />
+                    <TextBox
+                        x:Name="SegundaLinhaDoCarimbo"
+                        Grid.Column="1"
+                        Header="Segunda linha, menor (opcional)"
+                        MaxLength="60"
+                        PlaceholderText="Por exemplo: a data, ou o nome de quem recebeu" />
+                </Grid>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <DropDownButton x:Name="SugestoesDeCarimbo" Content="Dizeres prontos">
+                        <DropDownButton.Flyout>
+                            <MenuFlyout Placement="Bottom">
+                                <MenuFlyoutItem Click="AoEscolherDizer" Text="PAGO" />
+                                <MenuFlyoutItem Click="AoEscolherDizer" Text="RECEBIDO" />
+                                <MenuFlyoutItem Click="AoEscolherDizer" Text="APROVADO" />
+                                <MenuFlyoutItem Click="AoEscolherDizer" Text="CONFERIDO" />
+                                <MenuFlyoutItem Click="AoEscolherDizer" Text="CANCELADO" />
+                                <MenuFlyoutItem Click="AoEscolherDizer" Text="CÓPIA" />
+                                <MenuFlyoutItem Click="AoEscolherDizer" Text="URGENTE" />
+                            </MenuFlyout>
+                        </DropDownButton.Flyout>
+                    </DropDownButton>
+                    <Button x:Name="BotaoDataNoCarimbo" Click="AoPorDataNoCarimbo" Content="Pôr a data de hoje na segunda linha" />
+                </StackPanel>
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MaxWidth="161" />
+                        <ColumnDefinition Width="*" MaxWidth="161" />
+                        <ColumnDefinition Width="*" MaxWidth="161" />
+                        <ColumnDefinition Width="*" MaxWidth="161" />
+                        <ColumnDefinition Width="0.001*" />
+                    </Grid.ColumnDefinitions>
+                    <ComboBox x:Name="PosicaoDoCarimbo" HorizontalAlignment="Stretch" Header="Posição" SelectedIndex="2">
+                        <ComboBoxItem Content="Em cima, à esquerda" />
+                        <ComboBoxItem Content="Em cima, no centro" />
+                        <ComboBoxItem Content="Em cima, à direita" />
+                        <ComboBoxItem Content="No meio da página" />
+                        <ComboBoxItem Content="Embaixo, à esquerda" />
+                        <ComboBoxItem Content="Embaixo, no centro" />
+                        <ComboBoxItem Content="Embaixo, à direita" />
+                    </ComboBox>
+                    <ComboBox x:Name="PaginasDoCarimbo" Grid.Column="1" HorizontalAlignment="Stretch" Header="Páginas" SelectedIndex="0">
+                        <ComboBoxItem Content="Só a primeira" />
+                        <ComboBoxItem Content="Só a última" />
+                        <ComboBoxItem Content="Todas" />
+                    </ComboBox>
+                    <ComboBox x:Name="CorDoCarimbo" Grid.Column="2" HorizontalAlignment="Stretch" Header="Cor" SelectedIndex="0">
+                        <ComboBoxItem Content="Vermelho" />
+                        <ComboBoxItem Content="Azul" />
+                        <ComboBoxItem Content="Verde" />
+                        <ComboBoxItem Content="Preto" />
+                    </ComboBox>
+                    <ComboBox x:Name="TamanhoDoCarimbo" Grid.Column="3" HorizontalAlignment="Stretch" Header="Tamanho" SelectedIndex="1">
+                        <ComboBoxItem Content="Pequeno" Tag="14" />
+                        <ComboBoxItem Content="Médio" Tag="22" />
+                        <ComboBoxItem Content="Grande" Tag="32" />
+                    </ComboBox>
+                </Grid>
+                <CheckBox x:Name="CarimboInclinado" Content="Levemente inclinado, como carimbo batido à mão" IsChecked="True" />
+                <TextBlock
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    Text="O carimbo é desenhado por cima do conteúdo, a pouco mais de 1 cm da borda, e passa a fazer parte do PDF novo. É uma marca visual: não tem valor de assinatura digital."
+                    TextWrapping="Wrap" />
+            </StackPanel>
+
+            <StackPanel x:Name="PainelProteger" Spacing="12" Visibility="Collapsed">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MaxWidth="338" />
+                        <ColumnDefinition Width="*" MaxWidth="338" />
+                        <ColumnDefinition Width="0.001*" />
+                    </Grid.ColumnDefinitions>
+                    <PasswordBox x:Name="SenhaParaAbrir" Header="Senha para abrir o arquivo" MaxLength="127" />
+                    <PasswordBox x:Name="SenhaParaAbrirDeNovo" Grid.Column="1" Header="Repita a senha" MaxLength="127" />
+                </Grid>
+                <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="O que quem abrir o arquivo pode fazer" />
+                <StackPanel Spacing="0">
+                    <CheckBox x:Name="PodeImprimir" Checked="AoMudarPermissao" Content="Imprimir" IsChecked="True" Unchecked="AoMudarPermissao" />
+                    <CheckBox x:Name="PodeCopiar" Checked="AoMudarPermissao" Content="Copiar texto e imagens" IsChecked="True" Unchecked="AoMudarPermissao" />
+                    <CheckBox x:Name="PodeAlterar" Checked="AoMudarPermissao" Content="Alterar o documento" IsChecked="True" Unchecked="AoMudarPermissao" />
+                </StackPanel>
+                <Grid x:Name="GradeSenhaDoAutor" ColumnSpacing="16" Visibility="Collapsed">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MaxWidth="338" />
+                        <ColumnDefinition Width="*" MaxWidth="338" />
+                        <ColumnDefinition Width="0.001*" />
+                    </Grid.ColumnDefinitions>
+                    <PasswordBox x:Name="SenhaDoAutor" Header="Senha do autor" MaxLength="127" />
+                    <PasswordBox x:Name="SenhaDoAutorDeNovo" Grid.Column="1" Header="Repita a senha do autor" MaxLength="127" />
+                </Grid>
+                <TextBlock
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    Text="A senha do autor é a que libera o que foi desmarcado acima. Guarde as senhas: sem a senha para abrir, ninguém abre o arquivo, e o app não tem como recuperá-la. A proteção usada é a mais forte do PDF (AES de 256 bits); leitores de PDF muito antigos podem não abrir o arquivo. As restrições de imprimir, copiar e alterar dependem de o programa leitor respeitá-las. Para só limitar o uso, deixe a senha para abrir em branco."
+                    TextWrapping="Wrap" />
+            </StackPanel>
+
+            <StackPanel x:Name="PainelPaginas" Spacing="12" Visibility="Collapsed">
+                <TextBox x:Name="CaixaPaginas" PlaceholderText="Exemplo: 1-3, 5, 8-" />
+                <TextBlock
+                    x:Name="AjudaPaginas"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    TextWrapping="Wrap" />
+                <ComboBox
+                    x:Name="ComboGiro"
+                    Width="260"
+                    Header="Giro"
+                    SelectedIndex="0"
+                    Visibility="Collapsed">
+                    <ComboBoxItem Content="90° para a direita" Tag="90" />
+                    <ComboBoxItem Content="180°" Tag="180" />
+                    <ComboBoxItem Content="90° para a esquerda" Tag="270" />
+                </ComboBox>
+                <TextBlock
+                    x:Name="AjudaDaFaixa"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    Text="Clique numa página para acrescentar o número dela ao campo acima."
+                    Visibility="Collapsed" />
+                <GridView
+                    x:Name="FaixaDePaginas"
+                    MaxHeight="340"
+                    AutomationProperties.Name="Páginas do documento"
+                    IsItemClickEnabled="True"
+                    ItemClick="AoClicarPagina"
+                    SelectionMode="None"
+                    Visibility="Collapsed">
+                    <GridView.ItemTemplate>
+                        <DataTemplate x:DataType="local:PaginaItem">
+                            <StackPanel Width="96" Padding="4" Spacing="4">
+                                <Border
+                                    Height="116"
+                                    Background="{ThemeResource ControlFillColorSecondaryBrush}"
+                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                    BorderThickness="1">
+                                    <Image Source="{x:Bind Miniatura, Mode=OneWay}" Stretch="Uniform" />
+                                </Border>
+                                <TextBlock HorizontalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind Numero}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </GridView.ItemTemplate>
+                </GridView>
+            </StackPanel>
+
+            </Grid>
+            </ScrollViewer>
+
+            <Grid x:Name="PainelReordenar" RowSpacing="8" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button x:Name="BotaoSubir" Click="AoSubir" Content="Subir" IsEnabled="False" />
+                    <Button x:Name="BotaoDescer" Click="AoDescer" Content="Descer" IsEnabled="False" />
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Text="Arraste as páginas ou use os botões para mudar a ordem." />
+                </StackPanel>
+                <ListView
+                    x:Name="ListaPaginas"
+                    Grid.Row="1"
+                    AllowDrop="True"
+                    AutomationProperties.Name="Páginas, na nova ordem"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CanReorderItems="True"
+                    CornerRadius="8"
+                    SelectionChanged="AoMudarSelecaoPagina"
+                    SelectionMode="Single">
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="local:PaginaItem">
+                            <StackPanel Padding="0,4" Orientation="Horizontal" Spacing="12">
+                                <Border
+                                    Width="60"
+                                    Height="78"
+                                    Background="{ThemeResource ControlFillColorSecondaryBrush}"
+                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                    BorderThickness="1">
+                                    <Image Source="{x:Bind Miniatura, Mode=OneWay}" Stretch="Uniform" />
+                                </Border>
+                                <TextBlock VerticalAlignment="Center" Text="{x:Bind Texto}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+        </Grid>
+
+        <InfoBar
+            x:Name="Aviso"
+            Grid.Row="3"
+            IsClosable="True"
+            IsOpen="False">
+            <InfoBar.Content>
+                <DropDownButton
+                    x:Name="BotaoContinuar"
+                    Margin="0,0,0,12"
+                    Content="Usar o resultado em outra ferramenta"
+                    Visibility="Collapsed" />
+            </InfoBar.Content>
+            <InfoBar.ActionButton>
+                <Button
+                    x:Name="BotaoAbrirPasta"
+                    Click="AoAbrirPasta"
+                    Content="Abrir a pasta"
+                    Visibility="Collapsed" />
+            </InfoBar.ActionButton>
+        </InfoBar>
+
+        <StackPanel
+            Grid.Row="4"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal"
+            Spacing="12">
+            <TextBlock
+                x:Name="TextoProgresso"
+                MaxWidth="420"
+                VerticalAlignment="Center"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                TextTrimming="CharacterEllipsis" />
+            <ProgressRing x:Name="Progresso" IsActive="False" />
+            <Button
+                x:Name="BotaoCancelar"
+                Click="AoCancelar"
+                Content="Cancelar"
+                Visibility="Collapsed" />
+            <Button
+                x:Name="BotaoExecutar"
+                Click="AoExecutar"
+                IsEnabled="False"
+                Style="{StaticResource AccentButtonStyle}" />
+        </StackPanel>
+    </Grid>
+</Page>

@@ -1,0 +1,10 @@
+# Arquivos binários: o git nunca deve mexer nas quebras de linha deles.
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.ico   binary
+*.docx  binary
+*.xlsx  binary
+*.pptx  binary
+*.zip   binary

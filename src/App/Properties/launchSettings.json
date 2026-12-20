@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "MultitarefaPdf.App (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "MultitarefaPdf.App (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

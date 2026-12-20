@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="MultitarefaPdf_App.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:MultitarefaPdf_App"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="32,24,32,32" Spacing="16">
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="O que você precisa fazer?" />
+                <HyperlinkButton
+                    Grid.Column="1"
+                    VerticalAlignment="Center"
+                    Click="AoAbrirSobre"
+                    Content="Sobre o app" />
+            </Grid>
+            <TextBlock
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Text="Seus arquivos são processados neste computador e nunca são enviados para a internet." />
+
+            <TextBlock Margin="0,12,0,0" Style="{StaticResource SubtitleTextBlockStyle}" Text="Organizar" />
+
+            <GridView
+                x:Name="GradeOrganizar"
+                IsItemClickEnabled="True"
+                ItemClick="AoEscolherFerramenta"
+                SelectionMode="None">
+                <GridView.ItemTemplate>
+                    <DataTemplate x:DataType="local:Ferramenta">
+                        <Grid
+                            Width="260"
+                            Height="120"
+                            Padding="16"
+                            AutomationProperties.Name="{x:Bind Nome}"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            ColumnSpacing="12"
+                            CornerRadius="8"
+                            Opacity="{x:Bind Opacidade}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <FontIcon
+                                VerticalAlignment="Top"
+                                FontSize="24"
+                                Glyph="{x:Bind Icone}" />
+                            <StackPanel Grid.Column="1" Spacing="4">
+                                <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Nome}" />
+                                <TextBlock
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Text="{x:Bind Descricao}"
+                                    TextWrapping="Wrap" />
+                                <TextBlock
+                                    Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Text="{x:Bind Situacao}" />
+                            </StackPanel>
+                        </Grid>
+                    </DataTemplate>
+                </GridView.ItemTemplate>
+            </GridView>
+
+            <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Otimizar" />
+
+            <!--  Usa o mesmo modelo de cartão da grade acima, atribuído no código.  -->
+            <GridView
+                x:Name="GradeOtimizar"
+                AutomationProperties.Name="Otimizar"
+                IsItemClickEnabled="True"
+                ItemClick="AoEscolherFerramenta"
+                SelectionMode="None" />
+
+            <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Converter" />
+
+            <GridView
+                x:Name="GradeConverter"
+                AutomationProperties.Name="Converter"
+                IsItemClickEnabled="True"
+                ItemClick="AoEscolherFerramenta"
+                SelectionMode="None" />
+
+            <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Proteger" />
+
+            <GridView
+                x:Name="GradeProteger"
+                AutomationProperties.Name="Proteger"
+                IsItemClickEnabled="True"
+                ItemClick="AoEscolherFerramenta"
+                SelectionMode="None" />
+
+            <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Editar" />
+
+            <GridView
+                x:Name="GradeEditar"
+                AutomationProperties.Name="Editar"
+                IsItemClickEnabled="True"
+                ItemClick="AoEscolherFerramenta"
+                SelectionMode="None" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

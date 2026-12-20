@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "ValidacaoMsix (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "ValidacaoMsix (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
