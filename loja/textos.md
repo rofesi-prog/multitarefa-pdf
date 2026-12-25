@@ -95,10 +95,13 @@ escuro.
 1. juntar pdf
 2. comprimir pdf
 3. dividir pdf
-4. word para pdf
+4. numerar páginas
 5. senha pdf
 6. editar pdf
 7. converter pdf
+
+Não usar "word para pdf": a Store reprovou o envio 1 por esse termo (política 10.1.3), porque é
+título de um produto de outra empresa. Os termos não podem ser nomes de apps ou marcas de terceiros.
 
 ---
 
